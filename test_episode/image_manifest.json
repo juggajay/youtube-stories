@@ -1,27 +1,27 @@
 {
   "scene_images": [
     {
-      "path": "test_episode\\images\\scene_01_0-10.png",
-      "timestamp": "0:10",
-      "description": "Porch of a dilapidated house at twilight, cicadas visible.",
+      "path": "test_episode\\images\\scene_01_0-15.png",
+      "timestamp": "0:15",
+      "description": "Dilapidated Southern house at twilight, porch swing gently moving.",
       "type": "scene"
     },
     {
-      "path": "test_episode\\images\\scene_02_2-30.png",
-      "timestamp": "2:30",
-      "description": "Dusty attic with a single beam of light illuminating an old wooden trunk.",
+      "path": "test_episode\\images\\scene_02_2-45.png",
+      "timestamp": "2:45",
+      "description": "Dusty county clerk's office, woman with a stricken face.",
       "type": "scene"
     },
     {
-      "path": "test_episode\\images\\scene_03_4-30.png",
-      "timestamp": "4:30",
-      "description": "Close-up of a faded photograph showing a young man in an unidentifiable military uniform.",
+      "path": "test_episode\\images\\scene_03_4-45.png",
+      "timestamp": "4:45",
+      "description": "Close-up on faded photograph of a young man in an unfamiliar military uniform.",
       "type": "scene"
     },
     {
-      "path": "test_episode\\images\\scene_04_7-00.png",
-      "timestamp": "7:00",
-      "description": "Silhouette of a woman standing in a graveyard, head bowed in grief.",
+      "path": "test_episode\\images\\scene_04_7-45.png",
+      "timestamp": "7:45",
+      "description": "Old passport with a different name and photograph, partially obscured by shadows.",
       "type": "scene"
     }
   ]

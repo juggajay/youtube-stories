@@ -56,3 +56,24 @@ logs/
 tmp/
 temp/
 *.tmp
+
+# OAuth credentials (NEVER commit these)
+client_secret.json
+token.pickle
+*.pickle
+
+# Claude/Playwright temp files
+.claude/
+.playwright-mcp/
+
+# Reference images (local only)
+reference_thumbnail.jpg
+
+# Windows artifacts
+nul
+
+# Test outputs
+test_episode/output/
+episodes/*/output/
+episodes/*/images/
+episodes/*/audio/

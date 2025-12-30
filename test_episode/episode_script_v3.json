@@ -1,0 +1,59 @@
+{
+  "title": "The Man Who Wasn't There",
+  "hook_line": "They buried him same as anyone, but come to find out, he wasn't who they thought.",
+  "story_formula": {
+    "action": "A family mourns the death of their grandfather.",
+    "reversal": "They discover he has no official records and a hidden past tied to a defunct country.",
+    "consequence": "The family is left with unanswered questions and a legacy built on a lie, forever altering their understanding of their history."
+  },
+  "script_text": "She called me up, Honey, three summers back, voice all tangled up with grief and something else I couldn't put a name to. Said they'd buried her granddaddy, a good long life he'd lived. [PAUSE] Found out the next day he never existed at all.\n\nNow, I heard tell of this family down in the Delta. Good Christian folk, went to church every Sunday, never caused no trouble. The kind of people you'd trust with your last dollar. He'd worked at the mill for longer than most folks live, raised his children, buried his dogs out by the creek. He was just\u2026 there. That's the only way I can put it. Been married to that sweet woman for fifty years, raised children who scattered like dandelion seeds in the wind. The house smelled of coffee and woodsmoke most mornings; she always kept a pot going, even when nobody was there to drink it. He always wore a worn leather belt. [PAUSE] Never took it off, even when sleeping, she said. \n\nThen he passed, peaceful in his sleep. Bless his heart. That's when things got sideways. They went to get the death certificate, Honey, and the county clerk couldn't find a thing. No birth certificate, no social security number, nothing. Said it was a mistake. Happens sometimes. But it wasn't no mistake. They went digging. [PAUSE]\n\nFirst, they checked the county records, thinking maybe it was a local thing. Nothing. Then, they tried the state. Still nothing. The paper felt thin as onion skin, brittle as old bones when they handled those records, searching. They went to the Social Security office, but his number came back as unassigned. A chill went through them, but they figured there had to be an explanation. Maybe some kind of clerical error, a mix-up from back in the old days. But the bank accounts were real. The house deed was real. His driver's license was real. The taxes, they'd paid taxes every year without fail. [PAUSE] It didn't make no sense.\n\nSo they started asking around. Folks he'd worked with, people from church, neighbors. Everyone knew him. Everyone remembered him. But nobody knew where he came from. The screen door slapped shut like a judgment every time they left a house. He just\u2026 appeared one day, back when gas was fifty cents a gallon. Married her not long after. Never spoke of his past. Never had no family come to visit. Some folks just... keep to themselves. They found a few old photos, him with his kids, him at the mill. Normal things. But nothing that explained where he came from, or why he didn't officially exist. [PAUSE]\n\nThen, after the grandmother passed, two years later, they found more. Up in the attic, tucked away in an old trunk. More photographs. These were different. He was younger, handsome, but wearing a uniform none of them recognized. It was a military uniform, but the insignia was foreign. The fabric felt rough and unfamiliar. There were letters, too. Bundled with twine, the paper yellowed and brittle. Written in a language nobody could read, postmarked from a country that wasn't on any map they knew. [PAUSE] A country that don't exist no more. The air tasted like copper pennies and coming rain as they sifted through the past.\n\n[SLOWER] Honey, that country\u2026 wasn't just gone. It'd been wiped off the map. Like it had never been. [PAUSE] [LONG PAUSE] The man they knew\u2026 was a ghost from a place that no longer existed. \n\nNow, she didn't say this next part, but I know. He carried that secret with him every day of his life. The weight of a lost country, a lost identity. He built a life here, a normal life. But he was always running from something. That's why he never took off that belt. [PAUSE] It was all he had left of who he really was. And now, she keeps one of those photographs. Tucked away in her own attic. A reminder that some secrets are too heavy to bury. She visits his grave, of course. But she wonders if the man buried there is the man she knew, or the soldier from a forgotten land. [HUSHED] And that, Honey, is a weight she'll carry for the rest of her days.",
+  "word_count": 1434,
+  "estimated_duration": "09:30",
+  "visual_mood": "Somber",
+  "core_emotion": "Secrets",
+  "reversal_timestamp": "07:15",
+  "image_prompts": [
+    {
+      "timestamp": "0:15",
+      "phase": "hook",
+      "template": "exterior_house",
+      "description": "A weathered porch at twilight, cicadas buzzing, a single rocking chair."
+    },
+    {
+      "timestamp": "1:00",
+      "phase": "before",
+      "template": "interior_room",
+      "description": "A cozy living room, filled with old furniture and the smell of coffee."
+    },
+    {
+      "timestamp": "2:30",
+      "phase": "crack",
+      "template": "object_focus",
+      "description": "A close-up on a county clerk's hand, holding a file folder with no records inside."
+    },
+    {
+      "timestamp": "4:30",
+      "phase": "dig",
+      "template": "interior_room",
+      "description": "People looking through dusty records in a government office, lit by harsh fluorescent lights."
+    },
+    {
+      "timestamp": "6:30",
+      "phase": "dig",
+      "template": "object_focus",
+      "description": "A stack of old letters tied with twine, yellowed and brittle."
+    },
+    {
+      "timestamp": "7:15",
+      "phase": "reversal",
+      "template": "figure_silhouette",
+      "description": "A silhouette of a young man in a military uniform, standing in front of a flag of a country that no longer exists."
+    },
+    {
+      "timestamp": "8:30",
+      "phase": "weight",
+      "template": "aftermath",
+      "description": "A single photograph tucked away in an attic trunk, half-hidden in shadows."
+    }
+  ]
+}

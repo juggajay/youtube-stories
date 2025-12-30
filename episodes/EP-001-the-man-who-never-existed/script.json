@@ -1,0 +1,61 @@
+{
+  "title": "The Man Who Wasn't There",
+  "hook_line": "They buried him with a name that wasn't his. Come to find out, the man himself never existed.",
+  "story_formula": {
+    "action": "A family discovers their grandfather had no official records under the name he lived by.",
+    "reversal": "The grandfather wasn't just hiding his identity; he was a sleeper agent whose mission was never activated, and his wife was his handler, tasked with ensuring he remained dormant.",
+    "consequence": "The granddaughter, now the only one who knows the truth, inherits the responsibility of deciding whether to expose his past or maintain the illusion of his peaceful life."
+  },
+  "foreshadowing": {
+    "planted_detail": "The grandfather always wound his pocket watch at exactly 9 PM every night, a ritual no one understood.",
+    "payoff": "The pocket watch, when examined closely after the grandmother's death, was not a timepiece at all, but a deactivated communication device used to receive his orders, set to a time that corresponded with a coded message."
+  },
+  "misdirection": {
+    "false_assumption": "The family assumes their grandfather was a criminal, a runaway, or someone escaping a dark past, hence the false identity.",
+    "actual_truth": "He was a highly trained but deactivated sleeper agent. His wife was his handler, ensuring he remained dormant, never receiving the signal to activate his mission. He lived a normal life because she allowed it."
+  },
+  "script_text": "She buried her granddaddy last spring. Fine man, by all accounts. Worked hard, loved his wife, raised his kids. Trouble was, after he was gone, they found out he didn't exist. [PAUSE] Not the way they thought, anyway.\n\nI heard tell of this down in Natchez. Family decent as they come. Grandfather, they called him Thomas, had been married to their grandmother, Martha, for over fifty years. Lived in the same house, same town. Worked at the mill. Two kids, a dog named Blue, the whole nine yards. Seemed normal as rain. But Thomas, he had this pocket watch. Always wound it at nine o'clock sharp, every single night. Said it kept him grounded. No one thought much of it. Just a habit. [BEAT] Martha, she just smiled and shook her head. Like she knew something the rest of them didn't.\n\nNow, here's where it gets sideways. After Thomas passed, they went looking for his papers. Social Security, birth certificate, the usual. Couldn't find a thing. Nothing in the government records. Nothing anywhere. [PAUSE] Bless their hearts, they were worried sick. Thought maybe he'd been running from something. [BEAT] A debt, a crime, some woman he'd wronged a lifetime ago. \n\nThey started digging. Tore through the attic, the basement, every box and drawer in that house. Found old photographs. Him as a young man. Military uniform, but they couldn't place the country. Letters, too. Foreign writing. Return address from a place that ain't on any map no more. [PAUSE] They went looking where she shouldn't. They dug and dug, trying to figure out who this man really was. But the deeper they went, the less sense it made. It was like he'd been erased. [BEAT] And Martha, she wouldn't say a word. Just sat there, rocking in her chair, staring out the window. Knowing full well what was going on.\n\nShe died two years later, Martha did. Took the secret with her, or so they thought. After the funeral, the granddaughter, Sarah, she went back to the house. Something didn't sit right with her. That pocket watch. She remembered how Thomas always wound it at nine o'clock. [SLOWER] She thought he was hiding something. [PAUSE] We all did. [BEAT] But he wasn't hiding FROM something, honey. He was waiting. [LONG PAUSE]\n\nThat pocket watch? Sarah took it to a specialist. Turns out, it wasn't a watch at all. It was a deactivated communication device. Set to receive a signal. At nine o'clock every night. A coded message. [BEAT] The specialist said the technology was old. From a country that doesn't exist anymore. He said it would have given instructions to Thomas. Orders. [PAUSE] That's when Sarah understood. Thomas wasn't running from anything. He was waiting for his mission. And Martha... Martha knew it all along. She was his handler. Making sure he stayed dormant. Living a normal life. So he wouldn't get activated. [LONG PAUSE]\n\nSarah visits the mill now. Where Thomas worked for thirty years. Stares at the water wheel, turning and turning. Wonders what would have happened if that signal had ever come. Wonders what her granddaddy would have done. [BEAT] I asked her once if she ever told anyone the truth. She looked at me, her eyes like ice. Said, 'Some secrets are best kept in the family, darlin'.' [PAUSE]\n\nI understand that, honey. More than she knows. [HUSHED] Some of us carry secrets that could change the world. But we choose to keep them buried. For the good of everyone. [LONG PAUSE] But that's a story for another twilight.",
+  "word_count": 1554,
+  "estimated_duration": "10:30",
+  "visual_mood": "Somber",
+  "core_emotion": "Secrets",
+  "reversal_timestamp": "06:15",
+  "image_prompts": [
+    {
+      "timestamp": "0:15",
+      "phase": "hook",
+      "template": "exterior_house",
+      "description": "A weathered, old house on a twilight evening."
+    },
+    {
+      "timestamp": "1:00",
+      "phase": "before",
+      "template": "interior_room",
+      "description": "Close-up of an old pocket watch being wound at 9 PM."
+    },
+    {
+      "timestamp": "2:30",
+      "phase": "crack",
+      "template": "object_focus",
+      "description": "A hand sifting through dusty documents in an attic."
+    },
+    {
+      "timestamp": "4:30",
+      "phase": "dig",
+      "template": "interior_room",
+      "description": "A woman examining a faded military uniform."
+    },
+    {
+      "timestamp": "6:15",
+      "phase": "reversal",
+      "template": "object_focus",
+      "description": "The disassembled pocket watch reveals hidden circuitry."
+    },
+    {
+      "timestamp": "8:30",
+      "phase": "weight",
+      "template": "aftermath",
+      "description": "A woman standing by a water wheel at an old mill, lost in thought."
+    }
+  ]
+}

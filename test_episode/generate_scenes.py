@@ -57,7 +57,7 @@ def generate_scene_image(scene_prompt: dict, output_dir: Path, index: int):
         # Save image from response
         for part in response.candidates[0].content.parts:
             if part.inline_data is not None:
-                output_path = output_dir / f"scene_{index:02d}_{timestamp.replace(':', '-')}.png"
+                output_path = output_dir / f"scene_{index:02d}.png"
                 with open(output_path, "wb") as f:
                     f.write(part.inline_data.data)
                 print(f"  Saved: {output_path.name}")

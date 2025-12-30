@@ -1,0 +1,20 @@
+{
+  "episode_id": "EP-001",
+  "title": "The Man Who Never Existed",
+  "directory": "C:\\Users\\jayso\\youtube1\\episodes\\EP-001-the-man-who-never-existed",
+  "status": "complete",
+  "script": "C:\\Users\\jayso\\youtube1\\episodes\\EP-001-the-man-who-never-existed\\script.json",
+  "images": [
+    "C:\\Users\\jayso\\youtube1\\episodes\\EP-001-the-man-who-never-existed\\images\\scene_01_0-15.png",
+    "C:\\Users\\jayso\\youtube1\\episodes\\EP-001-the-man-who-never-existed\\images\\scene_02_1-00.png",
+    "C:\\Users\\jayso\\youtube1\\episodes\\EP-001-the-man-who-never-existed\\images\\scene_03_2-30.png",
+    "C:\\Users\\jayso\\youtube1\\episodes\\EP-001-the-man-who-never-existed\\images\\scene_04_4-30.png",
+    "C:\\Users\\jayso\\youtube1\\episodes\\EP-001-the-man-who-never-existed\\images\\scene_05_6-15.png",
+    "C:\\Users\\jayso\\youtube1\\episodes\\EP-001-the-man-who-never-existed\\images\\scene_06_8-30.png"
+  ],
+  "audio": "C:\\Users\\jayso\\youtube1\\episodes\\EP-001-the-man-who-never-existed\\audio\\narration.mp3",
+  "manifest": "C:\\Users\\jayso\\youtube1\\episodes\\EP-001-the-man-who-never-existed\\manifest.json",
+  "video": null,
+  "thumbnail": "C:\\Users\\jayso\\youtube1\\episodes\\EP-001-the-man-who-never-existed\\output\\thumbnail.png",
+  "completed_at": "2025-12-30T16:16:27.068991"
+}

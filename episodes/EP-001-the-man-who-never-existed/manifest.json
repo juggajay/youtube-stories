@@ -1,0 +1,75 @@
+{
+  "title": "The Man Who Wasn't There",
+  "duration": 630.0,
+  "audio": {
+    "narration": "C:\\Users\\jayso\\youtube1\\episodes\\EP-001-the-man-who-never-existed\\audio\\narration.mp3",
+    "background_music": "assets/audio/ambient_southern.mp3",
+    "music_volume": 0.15
+  },
+  "images": [
+    {
+      "path": "images/scene_01.png",
+      "duration": 45.0,
+      "transition": "ken_burns",
+      "phase": "hook",
+      "keeper_expression": "assets\\keeper_expressions\\keeper_neutral.png",
+      "description": "A weathered, old house on a twilight evening."
+    },
+    {
+      "path": "images/scene_02.png",
+      "duration": 90.0,
+      "transition": "ken_burns",
+      "phase": "before",
+      "keeper_expression": "assets\\keeper_expressions\\keeper_neutral.png",
+      "description": "Close-up of an old pocket watch being wound at 9 PM."
+    },
+    {
+      "path": "images/scene_03.png",
+      "duration": 120.0,
+      "transition": "ken_burns",
+      "phase": "crack",
+      "keeper_expression": "assets\\keeper_expressions\\keeper_neutral.png",
+      "description": "A hand sifting through dusty documents in an attic."
+    },
+    {
+      "path": "images/scene_04.png",
+      "duration": 105.0,
+      "transition": "ken_burns",
+      "phase": "dig",
+      "keeper_expression": "assets\\keeper_expressions\\keeper_neutral.png",
+      "description": "A woman examining a faded military uniform."
+    },
+    {
+      "path": "images/scene_05.png",
+      "duration": 135.0,
+      "transition": "ken_burns",
+      "phase": "reversal",
+      "keeper_expression": "assets\\keeper_expressions\\keeper_neutral.png",
+      "description": "The disassembled pocket watch reveals hidden circuitry."
+    },
+    {
+      "path": "images/scene_06.png",
+      "duration": 120.0,
+      "transition": "ken_burns",
+      "phase": "weight",
+      "keeper_expression": "assets\\keeper_expressions\\keeper_neutral.png",
+      "description": "A woman standing by a water wheel at an old mill, lost in thought."
+    }
+  ],
+  "keeper": {
+    "position": "bottom_left",
+    "size": 0.25,
+    "expressions_dir": "assets\\keeper_expressions"
+  },
+  "output": {
+    "resolution": "1920x1080",
+    "fps": 30,
+    "format": "mp4",
+    "codec": "libx264"
+  },
+  "metadata": {
+    "hook_line": "They buried him with a name that wasn't his. Come to find out, the man himself never existed.",
+    "visual_mood": "Somber",
+    "core_emotion": "Secrets"
+  }
+}

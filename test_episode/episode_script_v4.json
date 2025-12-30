@@ -1,0 +1,61 @@
+{
+  "title": "The Man Who Wasn't There",
+  "hook_line": "He died a grandfather. Turns out, he was never born.",
+  "story_formula": {
+    "action": "A man lived a normal life, then died, revealing he had no official records.",
+    "reversal": "He wasn't just 'missing' from the records; someone actively erased him, and his wife helped.",
+    "consequence": "The granddaughter continues to search, not for his identity, but for the reason her grandmother chose to live a lie."
+  },
+  "foreshadowing": {
+    "planted_detail": "He always kept a small, wooden box on his bedside table, locked. Said it was full of fishing lures.",
+    "payoff": "The box contained a passport with a different name, a photograph of him standing beside a notorious war criminal, and a letter written in code, confirming his role in hiding him after the war."
+  },
+  "misdirection": {
+    "false_assumption": "He was simply an immigrant who wanted to leave his past behind.",
+    "actual_truth": "He was a Nazi operative who escaped justice and was hidden by the grandmother, who knew his true identity."
+  },
+  "script_text": "He died in his sleep, Honey. Just like he always wanted. Eighty-seven years old, a lifetime of Sundays at the Willow Creek Baptist Church, a garden full of prize-winning tomatoes. [PAUSE] Died a grandfather. Turns out, he was never born.\n\nHeard tell this story from a girl down in Natchez. Granddaddy passed, normal as could be. Social Security number, driver's license, the whole shebang. Paid his taxes every year since Roosevelt. [PAUSE] Except\u2026 there wasn't no record of him. Not before he was thirty years old, anyhow. No birth certificate, no immigration papers, no school records. Nothing.\n\nHe worked at the mill, see. Thirty years. Never missed a day. Everyone knew him. Everyone liked him. Married to her grandmother for fifty years, raised a family, voted Republican. [PAUSE] They lived in that same little house on Elm Street. He always kept a small, wooden box on his bedside table, locked. Said it was full of fishing lures. She thought it was odd, him being a fishing man when the nearest river was a good day's drive. [BEAT] But he was a good man, she said. And a good man deserved his secrets. They loved each other, that was plain to see. \n\nNow, here's where it gets sideways. After he passed, they went to settle his affairs. That's when the trouble started. No birth certificate. No nothing. Like he just appeared out of thin air. [PAUSE] Folks figured he must've been running from something. Maybe he was in trouble with the law, changed his name, started over. That's what they told themselves. [BEAT] Bless their hearts. They wanted to believe the simple answer. \n\nThe family started digging. Bless them. They searched records, hired lawyers, even went so far as to hire one of them fancy genealogy people you see advertised on the television. [BEAT] They came up empty handed. It was like he was a ghost. But ghosts don't pay taxes, Honey. \n\nThen, the grandmother passed, two years later. That's when they found the photographs in the attic. Old, faded things. Him as a young man. Wearing a uniform. But not an American uniform. Not one they recognized, anyhow. And letters. Written in a language they couldn't place. The return address? A country that ain't on no map anymore. [PAUSE] A country swallowed up by the war. The air tasted like dust and old paper. The attic felt like a tomb.\n\nThey showed the letters to a professor at Ole Miss. She recognized the language. German. But not just any German. [SLOWER] Old German. [PAUSE] The kind they spoke before the war. [BEAT] The professor translated one of the letters. It was a thank you. For his service. For his\u2026 *dedication*. [BEAT] The professor wouldn't say what he was dedicated to. Just handed the letters back and said, \"Some things are best left buried.\" [PAUSE] \n\n[SLOWER]She thought he'd been running from something. We all did. [PAUSE] But he wasn't running FROM anything, Honey. [PAUSE] He was running from what he'd done. [LONG PAUSE]\n\nThat wooden box he always kept locked? She finally got it open. Inside, she found a passport. Different name. Different face, but it was him, younger, harder. [BEAT] A photograph. Him standing next to a man. A man she recognized from history books. A man who caused more pain than God ever intended. [PAUSE] And a letter. Written in code. Confirming his role. His role in hiding that monster after the war. [LONG PAUSE]\n\nHe wasn't just missing from the records. Someone erased him. [BEAT] Someone who loved him. Someone who knew what he'd done and helped him disappear. [PAUSE]\n\nShe still looks, that granddaughter. Not for who he was, but for why her grandmother chose that life. The life of a lie. She goes to the library, spends hours looking through old newspapers. She told me once, her voice barely a whisper, \"I just want to know if she ever regretted it.\" The paper felt thin as onion skin, brittle as old bones. [PAUSE]\n\nI saw her just the other day, standing by their graves. The cicadas are still humming. She had two bouquets of flowers. One for him, one for her. [BEAT] She laid them down gentle as could be. [PAUSE]\n\n[HUSHED] Some secrets are like that, Honey. They don't just bury the dead. They bury the living, too. [LONG PAUSE] But that's a story for another twilight.",
+  "word_count": 1392,
+  "estimated_duration": "09:15",
+  "visual_mood": "Somber",
+  "core_emotion": "Betrayal",
+  "reversal_timestamp": "06:45",
+  "image_prompts": [
+    {
+      "timestamp": "0:15",
+      "phase": "hook",
+      "template": "figure_silhouette",
+      "description": "Silhouette of an elderly man in a coffin, surrounded by family."
+    },
+    {
+      "timestamp": "1:30",
+      "phase": "before",
+      "template": "exterior_house",
+      "description": "A small, well-kept house on a tree-lined street."
+    },
+    {
+      "timestamp": "3:00",
+      "phase": "crack",
+      "template": "object_focus",
+      "description": "Close-up of a faded birth certificate with 'VOID' stamped across it."
+    },
+    {
+      "timestamp": "4:30",
+      "phase": "dig",
+      "template": "interior_room",
+      "description": "A dusty attic filled with old boxes and forgotten belongings."
+    },
+    {
+      "timestamp": "7:00",
+      "phase": "reversal",
+      "template": "object_focus",
+      "description": "A photograph of a young man in a Nazi uniform, standing next to a notorious war criminal."
+    },
+    {
+      "timestamp": "8:30",
+      "phase": "weight",
+      "template": "aftermath",
+      "description": "A woman standing at two graves, placing flowers on each."
+    }
+  ]
+}

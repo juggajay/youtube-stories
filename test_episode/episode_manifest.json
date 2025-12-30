@@ -1,9 +1,9 @@
 {
-  "episode_id": "EP-2025-12-30-TEST-001",
+  "episode_id": "EP-2025-12-30-TEST-002",
   "title": "The Man Who Wasn't There",
-  "hook_line": "The letter came on a Tuesday, smelling faintly of mothballs and regret.",
-  "estimated_duration": "04:59",
-  "word_count": 1433,
+  "hook_line": "He drew his last breath same as any man, but when they went looking for his name, it weren't written nowhere.",
+  "estimated_duration": "09:55",
+  "word_count": 1485,
   "visual_mood": "Somber",
   "core_emotion": "Secrets",
 
@@ -12,39 +12,43 @@
       "timestamp": "0:00",
       "image": "images/keeper_opening.jpg",
       "type": "keeper",
-      "expression": "default/knowing",
+      "expression": "mysterious",
       "description": "Opening - The Keeper begins the story"
     },
     {
-      "timestamp": "0:08",
-      "image": "images/scene_01_0-10.png",
+      "timestamp": "0:15",
+      "image": "images/scene_01_0-15.png",
       "type": "scene",
-      "description": "Porch of a dilapidated house at twilight"
+      "phase": "hook",
+      "description": "Dilapidated Southern house at twilight, porch swing gently moving"
     },
     {
-      "timestamp": "1:20",
-      "image": "images/scene_02_2-30.png",
+      "timestamp": "2:45",
+      "image": "images/scene_02_2-45.png",
       "type": "scene",
-      "description": "Dusty attic with trunk illuminated by light beam"
+      "phase": "crack",
+      "description": "Dusty county clerk's office, woman with a stricken face"
     },
     {
-      "timestamp": "2:20",
+      "timestamp": "4:45",
+      "image": "images/scene_03_4-45.png",
+      "type": "scene",
+      "phase": "dig",
+      "description": "Close-up on faded photograph of a young man in an unfamiliar military uniform"
+    },
+    {
+      "timestamp": "6:10",
       "image": "images/keeper_turn.jpg",
       "type": "keeper",
       "expression": "haunted",
-      "description": "The Turn - The Keeper reacts to the revelation"
+      "description": "The Reversal - The Keeper reacts to the truth"
     },
     {
-      "timestamp": "2:28",
-      "image": "images/scene_03_4-30.png",
+      "timestamp": "7:45",
+      "image": "images/scene_04_7-45.png",
       "type": "scene",
-      "description": "Faded photograph of young man in mysterious uniform"
-    },
-    {
-      "timestamp": "3:40",
-      "image": "images/scene_04_7-00.png",
-      "type": "scene",
-      "description": "Woman silhouette in graveyard, grieving"
+      "phase": "reversal",
+      "description": "Old passport with a different name and photograph, partially obscured by shadows"
     }
   ],
 
@@ -63,6 +67,7 @@
     "source_story": "sample_story.json",
     "source_type": "reality",
     "generated_date": "2025-12-30",
+    "prompt_version": "v2-story-structure",
     "ready_for_production": true
   }
 }

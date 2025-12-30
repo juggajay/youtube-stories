@@ -1,0 +1,13 @@
+file 'C:/Users/jayso/youtube1/test_episode/images/keeper_opening.jpg'
+duration 8.0
+file 'C:/Users/jayso/youtube1/test_episode/images/scene_01_0-10.png'
+duration 72.0
+file 'C:/Users/jayso/youtube1/test_episode/images/scene_02_2-30.png'
+duration 60.0
+file 'C:/Users/jayso/youtube1/test_episode/images/keeper_turn.jpg'
+duration 8.0
+file 'C:/Users/jayso/youtube1/test_episode/images/scene_03_4-30.png'
+duration 72.0
+file 'C:/Users/jayso/youtube1/test_episode/images/scene_04_7-00.png'
+duration 78.97137500000002
+file 'C:/Users/jayso/youtube1/test_episode/images/scene_04_7-00.png'

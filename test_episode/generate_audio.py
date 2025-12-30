@@ -29,12 +29,31 @@ def process_script_for_audio(script_text: str) -> str:
     """
     Process pacing markers into SSML-like pauses.
     ElevenLabs handles natural pauses, but we can add explicit breaks.
+    Also strips any errant sensory markers that shouldn't be read aloud.
     """
+
+    processed = script_text
+
+    # FIRST: Strip any sensory markers that shouldn't be read aloud
+    # These are errors from the LLM - sensory details should be prose, not markers
+    processed = re.sub(r'\[SOUND[^\]]*\]', '', processed)
+    processed = re.sub(r'\[SMELL[^\]]*\]', '', processed)
+    processed = re.sub(r'\[TOUCH[^\]]*\]', '', processed)
+    processed = re.sub(r'\[TASTE[^\]]*\]', '', processed)
+    processed = re.sub(r'\[TEMPERATURE[^\]]*\]', '', processed)
+    processed = re.sub(r'\[SIGHT[^\]]*\]', '', processed)
+
+    # Also strip any other bracketed markers that aren't our pacing markers
+    # But preserve [PAUSE], [LONG PAUSE], [BEAT], [SLOWER], [HUSHED]
+    # This catches things like [sound of crickets] with lowercase
+    processed = re.sub(r'\[sound[^\]]*\]', '', processed, flags=re.IGNORECASE)
+    processed = re.sub(r'\[smell[^\]]*\]', '', processed, flags=re.IGNORECASE)
+    processed = re.sub(r'\[touch[^\]]*\]', '', processed, flags=re.IGNORECASE)
+    processed = re.sub(r'\[taste[^\]]*\]', '', processed, flags=re.IGNORECASE)
+    processed = re.sub(r'\[temperature[^\]]*\]', '', processed, flags=re.IGNORECASE)
 
     # Convert pacing markers to natural pauses
     # ElevenLabs respects ellipsis and punctuation for pacing
-
-    processed = script_text
 
     # [LONG PAUSE] -> extended pause with ellipsis
     processed = re.sub(r'\[LONG PAUSE\]', '... ... ...', processed)
@@ -50,6 +69,9 @@ def process_script_for_audio(script_text: str) -> str:
 
     # [HUSHED] -> we'll adjust this section (ElevenLabs doesn't support inline volume)
     processed = re.sub(r'\[HUSHED\]', '', processed)
+
+    # Clean up any double spaces left behind
+    processed = re.sub(r'  +', ' ', processed)
 
     return processed
 
