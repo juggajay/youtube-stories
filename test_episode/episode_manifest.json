@@ -1,0 +1,73 @@
+{
+  "episode_id": "EP-2025-12-30-TEST-001",
+  "title": "The Man Who Wasn't There",
+  "hook_line": "The letter came on a Tuesday, smelling faintly of mothballs and regret.",
+  "estimated_duration": "09:33",
+  "word_count": 1433,
+  "visual_mood": "Somber",
+  "core_emotion": "Secrets",
+
+  "image_timeline": [
+    {
+      "timestamp": "0:00",
+      "duration": "0:10",
+      "image": "images/keeper_opening.jpg",
+      "type": "keeper",
+      "expression": "default/knowing",
+      "description": "Opening - The Keeper begins the story"
+    },
+    {
+      "timestamp": "0:10",
+      "duration": "2:20",
+      "image": "images/scene_01_0-10.png",
+      "type": "scene",
+      "description": "Porch of a dilapidated house at twilight"
+    },
+    {
+      "timestamp": "2:30",
+      "duration": "2:00",
+      "image": "images/scene_02_2-30.png",
+      "type": "scene",
+      "description": "Dusty attic with trunk illuminated by light beam"
+    },
+    {
+      "timestamp": "4:20",
+      "duration": "0:10",
+      "image": "images/keeper_turn.jpg",
+      "type": "keeper",
+      "expression": "haunted",
+      "description": "The Turn - The Keeper reacts to the revelation"
+    },
+    {
+      "timestamp": "4:30",
+      "duration": "2:30",
+      "image": "images/scene_03_4-30.png",
+      "type": "scene",
+      "description": "Faded photograph of young man in mysterious uniform"
+    },
+    {
+      "timestamp": "7:00",
+      "duration": "2:33",
+      "image": "images/scene_04_7-00.png",
+      "type": "scene",
+      "description": "Woman silhouette in graveyard, grieving"
+    }
+  ],
+
+  "audio": {
+    "script_file": "episode_script.json",
+    "ambient_track": "night_crickets.mp3",
+    "voice_settings": {
+      "voice_id": "TBD",
+      "speaking_rate": 0.85,
+      "stability": 0.7
+    }
+  },
+
+  "metadata": {
+    "source_story": "sample_story.json",
+    "source_type": "reality",
+    "generated_date": "2025-12-30",
+    "ready_for_production": true
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "title": "The Man Who Wasn't There",
+  "hook_line": "The letter came on a Tuesday, smelling faintly of mothballs and regret.",
+  "script_text": "Honey, come sit. The air's cooler now the sun's dipped low. I got a letter this week, from a girl down in Natchez. Said she heard tell I was the one to talk to when a body's secrets get to be too much. [PAUSE] This one\u2026 this one's a strange brew, all right. \n\nShe said it started when her Grandfather passed. A good man, by all accounts. Worked hard, loved his wife, raised his children right. But when he died\u2026 well, that's when the cracks started to show. [BEAT] They went to get his affairs in order, the legal things, you know? And that's when they found out\u2026 he wasn't who he said he was. \n\nNot a soul could find a record of him. No birth certificate. No social security number from when he was a boy. Nothing. Just\u2026 gone. Like he\u2019d sprung up out of the dirt fully formed. [LONG PAUSE] He\u2019d paid taxes, had a driver's license, the girl said. Lived a normal life. Married to her grandmother for fifty years, raised children, went to the mill every day for thirty years. Knew everyone in town, went to church every Sunday. But the name he went by? [PAUSE] It was a lie. \n\nImagine that, honey. Living a lie for fifty years. What kind of weight does that put on a body? \n\nThe family, they went digging. Went looking where she shouldn't, trying to figure out who this man really was. But the grandmother, she wouldn\u2019t say a word. Just clammed up tighter than a tick on a hound dog. [PAUSE] She took it to her grave, two years later. The girl wrote that the silence in that house after the grandmother died\u2026 it was a thing you could taste. Like metal on the tongue. \n\nAfter the funeral, going through the grandmother's things, they found an old trunk in the attic. [SLOWER] Full of photographs, yellowed and brittle. Pictures of him, young and strong, wearing a uniform they couldn't place. Not American. Not anything they recognized. The paper crackled like dry leaves when they touched it. The air in that attic, she said, tasted like dust and secrets. \n\nAnd letters. Bundles of them, tied with faded ribbon. Written in a language none of them understood. They showed them to a professor at the college, but he couldn\u2019t make heads or tails of it. Said it looked\u2026 old. From somewhere\u2026 else. [BEAT] The return address on those letters? A country that ain't on any map now. A country that\u2026 *wasn't*. \n\n[HUSHED] The girl asked me, in her letter, if I thought he was a spy. Or a criminal running from the law. Or just a man who wanted to disappear. I told her\u2026 it don\u2019t matter now, does it? He's gone. And the truth\u2026 well, the truth can be a dangerous thing, honey. Sometimes it's best left buried. [LONG PAUSE] \n\nHe told his wife he loved her, I imagine. He held his children, kissed their foreheads. He was kind to his neighbors, helped them when they were in need. [PAUSE] Was he a good man? Maybe. Was he who he said he was? No. \n\n[SLOWER] And that's the weight she carries now, this girl. The weight of knowing that everything she thought she knew\u2026 was built on a lie. That the man she called Grandfather\u2026 was a ghost in his own life. \n\n[PAUSE] The cicadas are loud tonight. Hear them humming? Sounds like a fever dream. We all got secrets, honey. Some bigger than others. Some we choose, some that choose us. And some\u2026 some are so deep, so dark, they swallow you whole. [LONG PAUSE] \n\nHe lived a long life, this man who wasn't. He loved and was loved. He left his mark on the world, even if that mark was made with a borrowed name. [PAUSE] Maybe that's all any of us can hope for, in the end. To leave something behind, even if it ain't the truth. [BEAT] To be remembered, even if we're remembered for a lie. \n\nThe crickets are starting up now. The air is thick and sweet with honeysuckle. It's getting late, honey. Time for you to go. [PAUSE] You can leave that weight with me. I'll carry it for a while. It's what I do.",
+  "word_count": 1433,
+  "estimated_duration": "09:33",
+  "visual_mood": "Somber",
+  "core_emotion": "Secrets",
+  "turn_timestamp": "04:20",
+  "image_prompts": [
+    {
+      "timestamp": "0:10",
+      "template": "exterior_house",
+      "description": "Porch of a dilapidated house at twilight, cicadas visible."
+    },
+    {
+      "timestamp": "2:30",
+      "template": "interior_room",
+      "description": "Dusty attic with a single beam of light illuminating an old wooden trunk."
+    },
+    {
+      "timestamp": "4:30",
+      "template": "object_focus",
+      "description": "Close-up of a faded photograph showing a young man in an unidentifiable military uniform."
+    },
+    {
+      "timestamp": "7:00",
+      "template": "figure_silhouette",
+      "description": "Silhouette of a woman standing in a graveyard, head bowed in grief."
+    }
+  ]
+}
