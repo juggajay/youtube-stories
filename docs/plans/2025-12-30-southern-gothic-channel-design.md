@@ -236,22 +236,31 @@ NANO_BANANA_CONFIG = {
 }
 ```
 
-#### The Keeper - Photorealistic Character
+#### The Keeper - Photorealistic Character (LOCKED)
 
 ```python
-# Fixed seed ensures same face across all videos
+# LOCKED CHARACTER CONFIGURATION - DO NOT MODIFY
+# This seed + prompt combination produces "The Keeper"
 KEEPER_CONFIG = {
-    "seed": 4294967295,  # NEVER CHANGE - character identity lock
-    "style": "photorealistic"
+    "seed": 42,  # LOCKED - character identity
+    "style": "photorealistic",
+    "platform": "Nano Banana Pro (via Gemini)"
 }
 
 KEEPER_BASE_PROMPT = (
-    "A photorealistic cinematic portrait of 'The Keeper', an elderly Southern woman, "
-    "age 82, deep wrinkles, grey hair pulled back in a low bun, sitting on a dark "
-    "wooden porch at twilight. Wearing a faded floral housedress. "
-    "Chiaroscuro lighting, single warm lamp casting shadows, gothic atmosphere, "
-    "humid Southern air texture, weathered hands, knowing eyes, 8k uhd, "
-    "shot on Arri Alexa, shallow depth of field."
+    "A photorealistic cinematic portrait of an elderly woman, age 82, "
+    "known as 'The Keeper.' Deep weathered wrinkles telling stories of decades past, "
+    "grey hair pulled back in a low bun with a few loose strands. She sits in a worn "
+    "wooden rocking chair on a dark wraparound porch at twilight. "
+    "She wears a faded floral housedress with a thin cardigan draped over her shoulders. "
+    "Her hands are weathered and strong, resting on the arms of the chair. Her expression "
+    "is knowing and weighted - she has seen too much to be shocked, carries secrets "
+    "without judgment. "
+    "Single warm kerosene lamp casting chiaroscuro lighting, deep shadows on one side "
+    "of her face. Humid Southern summer evening atmosphere. Peeling paint on porch "
+    "railings visible in background. Spanish moss barely visible in the darkness beyond. "
+    "Shot on Arri Alexa, shallow depth of field, 85mm lens, 8K UHD, cinematic color "
+    "grading with warm amber highlights and deep shadow blacks."
 )
 
 KEEPER_NEGATIVE_PROMPT = (
