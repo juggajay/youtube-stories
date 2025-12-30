@@ -109,10 +109,12 @@ MUST_INCLUDE_KEYWORDS = [
 │     └─→ Output: episode_script.json                            │
 │                                                                 │
 │  4. IMAGE (image_generator.py)                                 │
-│     └─→ Read visual_mood from script                           │
-│     └─→ Generate Auntie with matching expression               │
+│     └─→ Read visual_mood + image_prompts from script           │
+│     └─→ Generate Keeper opening image (fixed seed)             │
+│     └─→ Generate 3-4 scene illustrations (painterly style)     │
+│     └─→ Generate Keeper reaction image (fixed seed)            │
 │     └─→ Generate thumbnail variant                             │
-│     └─→ Output: episode_image.png, thumbnail.png               │
+│     └─→ Output: images/*.png, thumbnail.png                    │
 │                                                                 │
 │  5. AUDIO (audio_engine.py)                                    │
 │     └─→ Send script to ElevenLabs                              │
@@ -120,8 +122,10 @@ MUST_INCLUDE_KEYWORDS = [
 │     └─→ Output: episode_audio.mp3                              │
 │                                                                 │
 │  6. VIDEO (video_assembler.py)                                 │
-│     └─→ Combine image + audio + ambient layer                  │
-│     └─→ Apply Ken Burns + vignette                             │
+│     └─→ Sequence images by timestamp with crossfades           │
+│     └─→ Apply Ken Burns zoom to each image                     │
+│     └─→ Layer audio + ambient tracks                           │
+│     └─→ Apply vignette overlay                                 │
 │     └─→ Output: episode_video.mp4                              │
 │                                                                 │
 │  7. PUBLISH (youtube_uploader.py)                              │
@@ -175,29 +179,264 @@ STORY_SCORE = {
 }
 ```
 
-### Image Generation Config
+### Image Generation Config (Nano Banana Pro)
+
+#### Visual Strategy: Dual Aesthetic
+
+The channel uses two distinct visual styles:
+
+1. **The Keeper (Photorealistic)** - Consistent character with fixed seed for brand identity
+2. **Scene Illustrations (Painterly)** - Story-specific images with artistic, memory-like quality
+
+This separation creates clear visual language: sharp = narrator, soft = story being told.
+
+#### Image Count Per Video: 4-6 Images
+
+| Factor | Reasoning |
+|--------|-----------|
+| Solo operator sustainability | 4-6 images manageable at 3 videos/week |
+| 4-phase narrative structure | Maps naturally to story beats |
+| Second-screen audience | Voice carries the story; visuals support, don't dominate |
+| API costs | ~$0.02-0.05 per image × 5 = ~$0.15/video |
+| Video assembly simplicity | Image changes every 2-3 minutes |
+
+#### Image Timing Structure
+
+```
+[0:00 - 0:30]   PHASE 1: THE HOOK
+                └─ Image 1: The Keeper (opening mood - mysterious, knowing)
+
+[0:30 - 4:00]   PHASE 2: THE SLOW BURN (Part 1)
+                └─ Image 2: Scene - The Setting (house, porch, town, establishing shot)
+                └─ Image 3: Scene - Key Element (the object, the person, the place)
+
+[4:00 - 8:00]   PHASE 2: THE SLOW BURN (Part 2)
+                └─ Image 4: Scene - Tension Building (the letter, the look, the silence)
+
+[8:00 - 10:00]  PHASE 3: THE TURN
+                └─ Image 5: The Keeper (reaction - shock, sorrow, based on core_emotion)
+
+[10:00 - 12:00] PHASE 4: THE SETTLING
+                └─ Image 6: Scene - Aftermath (empty chair, closed door, rain on window)
+```
+
+#### API Configuration
 
 ```python
-IMAGE_GEN_CONFIG = {
+# src/config.py
+
+NANO_BANANA_CONFIG = {
     "api_url": "https://api.nanobanana.com/v1/generate",
-    "api_key": "ENV_VAR",
-    "seed": 4294967295,  # FIXED for character consistency
+    "api_key": "ENV_VAR",  # Set in .env
+    "model": "stable-diffusion-xl-v1-0",
     "width": 1920,
     "height": 1080,
+    "steps": 30,
+    "guidance_scale": 7.5,
+}
+```
+
+#### The Keeper - Photorealistic Character
+
+```python
+# Fixed seed ensures same face across all videos
+KEEPER_CONFIG = {
+    "seed": 4294967295,  # NEVER CHANGE - character identity lock
+    "style": "photorealistic"
 }
 
-BASE_PROMPT = (
+KEEPER_BASE_PROMPT = (
     "A photorealistic cinematic portrait of 'The Keeper', an elderly Southern woman, "
-    "deep wrinkles, grey hair pulled back, sitting on a dark porch at twilight. "
-    "Chiaroscuro lighting, gothic atmosphere, humid air texture, 8k uhd."
+    "age 82, deep wrinkles, grey hair pulled back in a low bun, sitting on a dark "
+    "wooden porch at twilight. Wearing a faded floral housedress. "
+    "Chiaroscuro lighting, single warm lamp casting shadows, gothic atmosphere, "
+    "humid Southern air texture, weathered hands, knowing eyes, 8k uhd, "
+    "shot on Arri Alexa, shallow depth of field."
 )
 
-EXPRESSION_MAP = {
-    "betrayal": "expression of shock and disbelief, hand covering mouth",
-    "tragedy": "looking down, sorrowful expression, eyes tearing up",
-    "scary": "wide-eyed intense stare, looking directly at camera",
-    "secret": "finger over lips, shushing gesture, mysterious look",
-    "default": "intense serious stare, knowing expression"
+KEEPER_NEGATIVE_PROMPT = (
+    "cartoon, 3d render, anime, smooth skin, blurry, bright lighting, "
+    "smiling, happy, cheerful, low resolution, disfigured, bad anatomy, "
+    "young, modern clothing, indoor studio"
+)
+
+# Expression variations (appended to base prompt)
+KEEPER_EXPRESSIONS = {
+    "mysterious": "intense knowing stare, slight squint, lips pressed together",
+    "shock": "expression of shock and disbelief, hand raised toward mouth, wide eyes",
+    "sorrow": "looking down, sorrowful expression, eyes glistening, weight of years",
+    "knowing": "slight knowing smile, one eyebrow raised, seen-it-all expression",
+    "warning": "finger slightly raised, cautionary expression, leaning forward",
+    "haunted": "distant stare, looking past camera, remembering something painful",
+    "default": "intense serious stare, weathered wisdom, unreadable expression"
+}
+```
+
+#### Scene Illustrations - Painterly Style
+
+```python
+# Random seeds for variety, but consistent style
+SCENE_CONFIG = {
+    "seed": None,  # Random per image for variety
+    "style": "painterly"
+}
+
+SCENE_STYLE_PROMPT = (
+    "Southern Gothic illustration, painterly oil painting style, muted sepia tones, "
+    "desaturated colors, atmospheric, soft focus edges, humid air texture, "
+    "melancholic mood, like a faded memory or daguerreotype come to life, "
+    "chiaroscuro lighting, heavy shadows, sense of decay and secrets, "
+    "inspired by Andrew Wyeth and Edward Hopper"
+)
+
+SCENE_NEGATIVE_PROMPT = (
+    "photorealistic, sharp focus, bright colors, cheerful, modern, "
+    "cartoon, anime, 3d render, happy, vibrant, high saturation, "
+    "clear sky, bright daylight"
+)
+
+# Scene type templates (combined with story-specific details)
+SCENE_TEMPLATES = {
+    "exterior_house": "An old Southern plantation house, {details}, peeling paint, overgrown garden",
+    "interior_room": "Inside an old Southern home, {details}, dust motes in dim light, heavy curtains",
+    "object_focus": "Close up of {details}, aged and weathered, telling a story",
+    "figure_silhouette": "Silhouette of {details}, backlit by window or doorway, mysterious",
+    "landscape": "Southern landscape, {details}, Spanish moss, humid atmosphere",
+    "aftermath": "{details}, sense of absence, something missing, melancholic stillness"
+}
+```
+
+#### Image Generator Module
+
+```python
+# src/pipeline/image_generator.py
+
+def generate_episode_images(episode_script: dict) -> dict:
+    """
+    Generate all images for an episode based on script data.
+
+    Returns:
+        {
+            "keeper_images": [{"path": "...", "timestamp": "0:00", "type": "opening"}, ...],
+            "scene_images": [{"path": "...", "timestamp": "0:30", "description": "..."}, ...],
+            "thumbnail": {"path": "...", "variant": "youtube_thumb"}
+        }
+    """
+    images = {
+        "keeper_images": [],
+        "scene_images": [],
+        "thumbnail": None
+    }
+
+    # 1. Generate opening Keeper image
+    opening_expression = map_emotion_to_expression(episode_script["core_emotion"], "opening")
+    keeper_opening = generate_keeper_image(opening_expression)
+    images["keeper_images"].append({
+        "path": keeper_opening,
+        "timestamp": "0:00",
+        "type": "opening"
+    })
+
+    # 2. Generate scene illustrations from image_prompts
+    for scene in episode_script["image_prompts"]:
+        scene_image = generate_scene_image(scene["description"], scene["template"])
+        images["scene_images"].append({
+            "path": scene_image,
+            "timestamp": scene["timestamp"],
+            "description": scene["description"]
+        })
+
+    # 3. Generate reaction Keeper image for The Turn
+    reaction_expression = map_emotion_to_expression(episode_script["core_emotion"], "reaction")
+    keeper_reaction = generate_keeper_image(reaction_expression)
+    images["keeper_images"].append({
+        "path": keeper_reaction,
+        "timestamp": episode_script["turn_timestamp"],
+        "type": "reaction"
+    })
+
+    # 4. Generate thumbnail (Keeper with dramatic expression + title treatment)
+    thumbnail = generate_thumbnail(episode_script)
+    images["thumbnail"] = {"path": thumbnail, "variant": "youtube_thumb"}
+
+    return images
+
+
+def generate_keeper_image(expression: str) -> str:
+    """Generate Keeper image with fixed seed for consistency."""
+    prompt = f"{KEEPER_BASE_PROMPT}, {KEEPER_EXPRESSIONS.get(expression, KEEPER_EXPRESSIONS['default'])}"
+
+    response = call_nano_banana_api({
+        "prompt": prompt,
+        "negative_prompt": KEEPER_NEGATIVE_PROMPT,
+        "seed": KEEPER_CONFIG["seed"],  # FIXED SEED
+        "width": 1920,
+        "height": 1080
+    })
+
+    return save_image(response, f"keeper_{expression}")
+
+
+def generate_scene_image(description: str, template: str) -> str:
+    """Generate scene illustration with painterly style."""
+    base = SCENE_TEMPLATES.get(template, "{details}")
+    scene_prompt = base.format(details=description)
+    full_prompt = f"{scene_prompt}, {SCENE_STYLE_PROMPT}"
+
+    response = call_nano_banana_api({
+        "prompt": full_prompt,
+        "negative_prompt": SCENE_NEGATIVE_PROMPT,
+        "seed": None,  # Random for variety
+        "width": 1920,
+        "height": 1080
+    })
+
+    return save_image(response, f"scene_{hash(description)[:8]}")
+```
+
+#### Updated Script Output Format
+
+The script generator must now include image prompts:
+
+```json
+{
+  "episode_id": "EP-2025-12-30-001",
+  "title": "The Letter Mama Never Burned",
+  "hook_line": "Some secrets, honey, they don't stay buried...",
+  "script_text": "Full monologue with [PAUSE] markers...",
+  "word_count": 1650,
+  "estimated_duration": "11:45",
+  "visual_mood": "Dark",
+  "core_emotion": "Betrayal",
+  "turn_timestamp": "8:30",
+
+  "image_prompts": [
+    {
+      "timestamp": "0:30",
+      "template": "exterior_house",
+      "description": "a white clapboard house with a wraparound porch, rocking chair still moving"
+    },
+    {
+      "timestamp": "2:15",
+      "template": "object_focus",
+      "description": "a bundle of yellowed letters tied with faded ribbon, hidden in a cedar chest"
+    },
+    {
+      "timestamp": "5:00",
+      "template": "interior_room",
+      "description": "a woman's silhouette at a rain-streaked window, hand pressed against glass"
+    },
+    {
+      "timestamp": "10:30",
+      "template": "aftermath",
+      "description": "an empty rocking chair on the porch, screen door left open, storm approaching"
+    }
+  ],
+
+  "audio_cues": [
+    {"marker": "Opening", "sound": "night_crickets"},
+    {"marker": "Phase 3", "sound": "distant_thunder"}
+  ]
 }
 ```
 
@@ -240,9 +479,81 @@ VIDEO_CONFIG = {
     "codec": "libx264",
     "tune": "stillimage",
     "crf": 18,
-    "ken_burns_zoom": 1.05,  # 5% zoom over duration
+    "ken_burns_zoom": 1.05,      # 5% zoom over segment duration
     "vignette": "PI/4",
+    "crossfade_duration": 1.5,   # seconds between images
+    "crossfade_type": "fade",    # fade, dissolve, or wipe
 }
+```
+
+#### Multi-Image Video Assembly
+
+```python
+# src/pipeline/video_assembler.py
+
+def assemble_video(audio_path: str, image_manifest: dict, ambient_path: str, output_path: str):
+    """
+    Assemble video from multiple images with timed transitions.
+
+    Args:
+        audio_path: Path to narrator audio
+        image_manifest: {
+            "keeper_images": [...],
+            "scene_images": [...],
+            "thumbnail": {...}
+        }
+        ambient_path: Path to ambient audio layer
+        output_path: Output video path
+    """
+
+    # 1. Combine and sort all images by timestamp
+    all_images = []
+    for img in image_manifest["keeper_images"]:
+        all_images.append(img)
+    for img in image_manifest["scene_images"]:
+        all_images.append(img)
+
+    all_images.sort(key=lambda x: timestamp_to_seconds(x["timestamp"]))
+
+    # 2. Calculate duration for each image segment
+    audio_duration = get_audio_duration(audio_path)
+    for i, img in enumerate(all_images):
+        start = timestamp_to_seconds(img["timestamp"])
+        if i + 1 < len(all_images):
+            end = timestamp_to_seconds(all_images[i + 1]["timestamp"])
+        else:
+            end = audio_duration
+        img["duration"] = end - start
+
+    # 3. Build FFmpeg filter complex for image sequence
+    filter_parts = []
+    for i, img in enumerate(all_images):
+        # Ken Burns zoom for each image
+        zoom = f"zoompan=z='min(zoom+0.0001,1.05)':d={int(img['duration']*25)}:s=1920x1080"
+        filter_parts.append(f"[{i}:v]{zoom}[v{i}]")
+
+    # 4. Crossfade between segments
+    concat_filter = build_crossfade_chain(len(all_images), crossfade_duration=1.5)
+
+    # 5. Apply vignette to final output
+    final_filter = f"{concat_filter},vignette=PI/4[vout]"
+
+    # 6. Mix audio layers
+    audio_filter = "[1:a][2:a]amix=inputs=2:duration=first:weights=1 0.15[aout]"
+
+    # 7. Build and execute FFmpeg command
+    ffmpeg_cmd = build_ffmpeg_command(
+        images=all_images,
+        audio_path=audio_path,
+        ambient_path=ambient_path,
+        video_filter=final_filter,
+        audio_filter=audio_filter,
+        output_path=output_path
+    )
+
+    subprocess.run(ffmpeg_cmd, check=True, timeout=1200)
+
+    return generate_video_manifest(output_path, all_images)
 ```
 
 ---
@@ -479,7 +790,49 @@ Before writing, think through:
   "duration": "11:47",
   "resolution": "1920x1080",
   "file_size_mb": 245,
-  "ready_for_upload": true
+  "ready_for_upload": true,
+
+  "images_used": [
+    {
+      "path": "images/keeper_mysterious.png",
+      "timestamp": "0:00",
+      "duration": "0:30",
+      "type": "keeper"
+    },
+    {
+      "path": "images/scene_house_abc123.png",
+      "timestamp": "0:30",
+      "duration": "1:45",
+      "type": "scene"
+    },
+    {
+      "path": "images/scene_letters_def456.png",
+      "timestamp": "2:15",
+      "duration": "2:45",
+      "type": "scene"
+    },
+    {
+      "path": "images/scene_window_ghi789.png",
+      "timestamp": "5:00",
+      "duration": "3:30",
+      "type": "scene"
+    },
+    {
+      "path": "images/keeper_shock.png",
+      "timestamp": "8:30",
+      "duration": "2:00",
+      "type": "keeper"
+    },
+    {
+      "path": "images/scene_aftermath_jkl012.png",
+      "timestamp": "10:30",
+      "duration": "1:17",
+      "type": "scene"
+    }
+  ],
+
+  "image_generation_cost": "$0.12",
+  "total_images_generated": 7
 }
 ```
 
